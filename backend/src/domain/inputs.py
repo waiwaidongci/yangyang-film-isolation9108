@@ -102,3 +102,10 @@ def read_measurement(value, key, line):
     if not math.isfinite(number) or not lower <= number <= upper:
         raise ValueError(f'CSV 第 {line} 行 {label}须为 {lower:g} 至 {upper:g} 的有限数字')
     return number if number else 0.0
+
+
+def __getattr__(name):
+    if name.startswith('__'):
+        raise AttributeError(name)
+    from .station_advice import compat_symbol
+    return compat_symbol(name)

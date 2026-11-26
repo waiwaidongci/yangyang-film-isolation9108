@@ -76,3 +76,10 @@ def evidence_text(row, limits, paired):
     paired_readings = '、'.join(f'{FEATURES[key][0]} {row[key]:.3f}/{paired[key]:.3f}' for key in STRIP_FEATURES)
     prefix = f'超出拟合组观察范围 {excursions}' if outside else '五项读数均在拟合组观察范围内'
     return f'{prefix}。实测/槽温与电导近邻中位数为 {paired_readings}。'
+
+
+def __getattr__(name):
+    if name.startswith('__'):
+        raise AttributeError(name)
+    from .station_advice import compat_symbol
+    return compat_symbol(name)

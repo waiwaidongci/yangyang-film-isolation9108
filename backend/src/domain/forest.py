@@ -32,3 +32,10 @@ def score_groups(groups):
         split: -forest.score_samples(feature_matrix(groups[split]))
         for split in ('reference_cal', 'shift')
     }
+
+
+def __getattr__(name):
+    if name.startswith('__'):
+        raise AttributeError(name)
+    from .station_advice import compat_symbol
+    return compat_symbol(name)

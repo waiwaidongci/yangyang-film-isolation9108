@@ -69,3 +69,10 @@ def shift_incidents(change, strip):
     if change == 9 and strip == 'A':
         return {'density_spread_od': 0.105, 'base_fog_od': 0.237}
     return {}
+
+
+def __getattr__(name):
+    if name.startswith('__'):
+        raise AttributeError(name)
+    from .station_advice import compat_symbol
+    return compat_symbol(name)

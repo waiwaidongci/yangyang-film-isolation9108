@@ -160,3 +160,10 @@ def report_warnings(current, calibration_count, bands):
 
 def table(key, title, labels, rows):
     return {'key': key, 'title': title, 'columns': list(labels), 'labels': labels, 'rows': rows}
+
+
+def __getattr__(name):
+    if name.startswith('__'):
+        raise AttributeError(name)
+    from .station_advice import compat_symbol
+    return compat_symbol(name)

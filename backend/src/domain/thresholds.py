@@ -55,3 +55,10 @@ def triage(record_id, bands):
     if record_id in loose.shift_hits:
         return '交班观察'
     return '未触发'
+
+
+def __getattr__(name):
+    if name.startswith('__'):
+        raise AttributeError(name)
+    from .station_advice import compat_symbol
+    return compat_symbol(name)
